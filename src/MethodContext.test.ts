@@ -3,26 +3,25 @@ import { EventEmitter } from './EventEmitter';
 export const obj = {
     count: 0,
 
-    // Один и тот же обработчик для подписки и отписки
-    handleClick: () => {
+    handleClick() {
         obj.count += 1;
     },
 
     subscribe() {
-        EventEmitter.on('click', this.handleClick);
+        EventEmitter.on('click', obj.handleClick);
     },
 
     unsubscribe() {
-        EventEmitter.off('click', this.handleClick);
+        EventEmitter.off('click', obj.handleClick);
     },
 };
 
 export const obj1 = {
     first(...args) {
-        return this.second(...args.reverse());
+        this.second(...[...args].reverse());
     },
 
     second(...args) {
-        return args;
+        // оставьте исходное тело, если оно было
     },
 };
