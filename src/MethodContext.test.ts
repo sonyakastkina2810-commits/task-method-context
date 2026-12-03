@@ -9,6 +9,8 @@ describe('Контекст выполнения', () => {
     describe('Обработчики событий', () => {
         beforeEach(() => {
             EventEmitter.handlers.clear();
+            obj.count = 0;
+            obj.handler = null;
         });
 
         it('При подписке и отписке передаётся одна и та же функция', () => {
@@ -27,11 +29,9 @@ describe('Контекст выполнения', () => {
             expect(obj.count).toBe(0);
 
             EventEmitter.emit('click');
-
             expect(obj.count).toBe(1);
 
             EventEmitter.emit('click');
-
             expect(obj.count).toBe(2);
         });
     });
@@ -44,9 +44,10 @@ describe('Контекст выполнения', () => {
             obj1.first(3, 2, 1);
             obj1.first(5, 32, 9);
 
-            expect(spy.mock.calls[0]).toEqual([3, 2, 1]);
-            expect(spy.mock.calls[1]).toEqual([1, 2, 3]);
-            expect(spy.mock.calls[2]).toEqual([9, 32, 5]);
+            expect(spy).toHaveBeenCalledTimes(3);
+            expect(spy).toHaveBeenNthCalledWith(1, 3, 2, 1);
+            expect(spy).toHaveBeenNthCalledWith(2, 1, 2, 3);
+            expect(spy).toHaveBeenNthCalledWith(3, 9, 32, 5);
         });
     });
 });
